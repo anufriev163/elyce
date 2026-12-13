@@ -193,6 +193,156 @@ select:focus-visible{outline:2px solid #3475a7}
 .backupdot{display:none!important}
 @media(max-width:700px){aside{padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px))}nav{gap:3px;grid-template-columns:repeat(4,minmax(0,1fr))}nav button{display:flex;justify-content:center;align-items:center;font-size:12px;font-weight:550;min-height:46px;padding:8px 3px;border-radius:12px;white-space:nowrap}nav button.active{background:#e8f4fd;color:#163d59;font-weight:650}nav button:hover:not(.active){background:#f5f7f9}.clientworkspace .fold summary{min-height:44px}.clientworkspace .detailsgroup summary{min-height:44px}}
 @media(max-width:350px){nav button{font-size:11px}.calhead .quiet{min-width:52px;padding:7px 6px}}
+
+/* Unified workspace rhythm and alignment. */
+:root{--ink:#151719;--muted:#66707a;--line:#e4e8ec;--soft:#f5f7f9;--bluewash:#f1f8fe;--radius:18px;--workspace:1000px;--card-pad:20px;--stack-gap:14px}
+body{background:#fff;font-size:14px}
+aside{background:#f8fafb;gap:28px;padding:24px 12px;border-radius:20px}
+.brand{padding:0 12px}
+.logo{font-size:30px;font-weight:750;letter-spacing:-1.6px}
+nav{gap:4px}
+nav button{min-height:44px;padding:10px 12px;border-radius:10px;text-align:left;font-size:14px;font-weight:550;color:#56616d}
+nav button.active{background:#dceffc;color:#183b54;font-weight:650}
+main{width:calc(100% - var(--shell));max-width:var(--workspace);margin-left:calc(var(--shell) + max(0px,(100% - var(--shell) - var(--workspace))/2));padding:36px 32px 32px;min-width:0}
+main:has(.todayblock){display:block}
+main:has(.todayblock)>*{margin-bottom:var(--stack-gap)}
+.top,main:has(.todayblock)>.top,.clientworkspace .top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin:0 0 22px}
+.top>div:first-child,.top h1{min-width:0}
+.top h1,h1{font-size:32px;line-height:1.15;letter-spacing:-1.1px;font-weight:680}
+.top .date{font-size:12px;line-height:1.4;text-align:right;max-width:42%;color:var(--muted)}
+.top .btn{flex-shrink:0;max-width:48%}
+.card,.clientworkspace .card{padding:var(--card-pad);border-radius:var(--radius);border-color:var(--line);box-shadow:none}
+.block,.clientworkspace .card,.overview{margin:0 0 var(--stack-gap)}
+.sectionhead,.block .sectionhead,.clientworkspace .sectionhead{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;min-height:32px;margin:0 0 10px}
+.sectionhead h2{margin:0 auto 0 0;min-width:0}
+.sectionhead>.quiet:last-child{margin:0}
+.card h2,h2{font-size:16px;line-height:1.35;letter-spacing:-.25px;font-weight:650}
+.btn,.top .btn,.todayblock .sectionhead>.addtoday{min-height:44px;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:600;line-height:1.3}
+.btn.primary,.todayblock .sectionhead>.addtoday{background:#17191c;border-color:#17191c;color:#fff}
+.quiet,.block .quiet{min-height:40px;padding:8px 10px;border-radius:9px;font-size:13px;color:#516475}
+.quiet:hover{background:#f0f5f9}
+.todayblock{background:#fff;border-color:#d6e5f1}
+.todayblock .sectionhead h2{color:var(--ink)}
+.todayblock .sectionhead,.homeclients .sectionhead{margin-bottom:0}
+.todayblock:has(.taskrow) .sectionhead,.homeclients:has(.homeclient) .sectionhead{margin-bottom:10px}
+.monthlyreceived{background:var(--bluewash);border-color:#dcebf6;min-height:80px}
+.monthlyreceived span{font-size:14px;font-weight:550;color:#3b4e60}
+.monthlyreceived strong{font-size:28px;line-height:1.2;font-weight:650}
+.record,.clientprogress,.lineitem{min-height:48px;padding:11px 0;gap:12px}
+.block>.record:last-child,.block>.clientprogress:last-child{padding-bottom:0}
+.record strong,.progressrow strong{font-size:14px;line-height:1.4;font-weight:600}
+.record small,.clientprogress small{font-size:12px;line-height:1.4;color:var(--muted);margin:3px 0 0}
+.taskrow,.moneyrow,.homeclient{min-width:0;gap:12px;align-items:center}
+.taskrow .record,.moneyrow .record{flex:1 1 0;min-width:0}
+.taskrow .check{flex:0 0 20px;width:20px;height:20px}
+.taskrow .record,.taskrow:last-child .record,.moneyrow .record,.moneyrow:last-child .record{padding:11px 0}
+.record .tag{font-size:12px;max-width:40%;text-align:right}
+.homeclient .nextaction{min-height:40px;padding:8px 10px;font-size:12px;background:#f1f6fa;color:#345a77}
+.cleanclient .progressrow strong{font-size:15px}
+.cleanclient .bar{margin-top:8px!important;height:4px}
+.clientworkspace{width:100%;max-width:none;margin:0}
+.clientworkspace .back,.back{display:inline-flex;align-items:center;justify-content:flex-start;padding:0;min-height:36px;margin:0 0 6px;font-size:13px}
+.clientworkspace .clienttitle{margin-bottom:16px}
+.clientworkspace .periodbar{display:flex;align-items:center;gap:10px;margin:0 0 var(--stack-gap)}
+.clientworkspace .clientperiod select{flex:1;min-width:0;width:100%;max-width:100%;min-height:44px;font-size:14px}
+.clientworkspace .clientperiod .quiet{flex:0 0 auto;min-height:44px;padding:10px 12px;background:#f5f7f9;white-space:nowrap;margin:0}
+.clienthero{background:var(--bluewash);border-color:#dcebf6!important}
+.clientherohead{align-items:center;gap:12px}
+.clientherohead h2{font-size:22px;line-height:1.3;margin:4px 0 0}
+.clientpercent{font-size:25px;font-weight:650}
+.clientherostats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:baseline;gap:12px;font-size:13px;margin-top:12px}
+.clientherostats>span:last-child{text-align:right}
+.clientworkspace .taskrow .record,.clientworkspace .taskrow:last-child .record{min-height:48px;padding:10px 0}
+.clientworkspace .record small{font-size:12px}
+.clientworkspace .stagecontrols{gap:8px;align-items:center;justify-content:space-between;padding-top:8px;margin-top:5px}
+.clientworkspace .stagecontrols .quiet{padding:8px 0}
+.clientworkspace .fold:not([open]){padding:0 var(--card-pad)}
+.clientworkspace .fold>summary{min-height:52px;padding:0;font-size:14px;font-weight:600}
+.clientworkspace .fold[open]>summary{padding-bottom:10px;min-height:44px}
+.clientworkspace .foldbody{padding-top:12px}
+.clientsections{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:0 0 var(--stack-gap);background:#fff}
+.clientworkspace .clientsections>.fold,.clientworkspace .clientsections>.fold:not([open]){border:0!important;border-radius:0;margin:0;padding:0 var(--card-pad);box-shadow:none}
+.clientworkspace .clientsections>.fold+.fold{border-top:1px solid var(--line)!important}
+.clientworkspace .clientsections>.fold[open]{padding-bottom:var(--card-pad)}
+.clientworkspace .clientsections>.fold>summary{padding:0;min-height:54px;border:0;border-radius:0}
+.clientworkspace .clientsections>.fold[open]>summary{border-bottom:1px solid var(--line)}
+.clientworkspace .clientsections>.fold>summary:hover{background:transparent;color:#235b83}
+.clientworkspace .detailsgroup summary{min-height:46px;font-size:14px}
+.clientworkspace .materialgrid{gap:8px}
+.clientworkspace .materialtile{min-height:76px;padding:12px;border-radius:12px}
+.clientworkspace .clientextra{width:auto;padding:8px 0;margin:0 0 8px;min-height:44px}
+.clientmanagement{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 0;padding-top:16px}
+.clientmanagement .btn{min-height:44px}
+.taskclientfilter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:12px}
+.taskclientfilter select{width:100%;max-width:none;min-height:44px}
+.calendarlink{min-height:44px;padding:10px 14px;background:#f5f7f9}
+.chiprow{gap:6px;margin-bottom:var(--stack-gap)}
+.chiprow button{min-height:38px;padding:8px 12px;border-radius:9px;font-size:12px}
+.chiprow button.on{background:#dceffc;border-color:#dceffc}
+.financetoolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;margin:0 0 var(--stack-gap)}
+.financetoolbar .financeactions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0}
+.financeactions .quiet,.financeactions .btn{min-height:44px}
+.financetoolbar #financeMonth{min-height:44px;min-width:0;width:auto;margin:0}
+.overview{background:var(--bluewash);border-color:#dcebf6}
+.summaryline{gap:0;align-items:stretch}
+.summaryline strong{font-size:20px;font-variant-numeric:tabular-nums}
+.summaryline small{font-size:12px}
+.calhead{margin:0 0 12px}
+.calhead .quiet{min-height:44px}
+.calgrid{gap:5px}
+dialog{border-radius:20px}
+dialog .formbody{gap:14px}
+dialog .formbody label{font-size:13px;gap:6px}
+dialog .formactions{gap:8px}
+@media(min-width:701px) and (max-width:1050px){main{padding:28px 20px 24px}aside{padding:20px 10px}}
+@media(max-width:700px){
+:root{--card-pad:16px;--stack-gap:12px;--radius:16px}
+main,main:has(.todayblock){width:100%;max-width:none;margin:0;padding:20px 16px 20px;display:block}
+aside{background:#fff;border-radius:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+nav button{min-height:44px;padding:8px 2px;font-size:12px;border-radius:10px;justify-content:center;text-align:center}
+.top,main:has(.todayblock)>.top,.clientworkspace .top{margin:0 0 16px;gap:8px}
+.top h1,h1{font-size:29px;letter-spacing:-.85px}
+.top .date{font-size:11px}
+.top .btn,.todayblock .sectionhead>.addtoday{font-size:12px;padding:9px 11px}
+.card h2,h2{font-size:15px}
+.monthlyreceived{min-height:76px}
+.monthlyreceived span{font-size:13px}
+.monthlyreceived strong{font-size:25px}
+.record,.clientprogress,.taskrow .record,.moneyrow .record{gap:8px}
+.taskrow,.moneyrow,.homeclient{gap:8px}
+.homeclient .nextaction{padding:7px 8px;font-size:11px}
+.clientherohead h2{font-size:20px}
+.clientpercent{font-size:22px}
+.clientherostats{font-size:12px}
+.clientworkspace .clientperiod select{font-size:16px}
+.clientworkspace .clientperiod .quiet{font-size:12px;padding:9px 10px}
+.clientworkspace .stagecontrols .quiet{font-size:12px}
+.clientworkspace .materialgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.clientworkspace .clientsections>.fold>summary{min-height:50px}
+.clientworkspace .clientmanagement .btn{font-size:12px;padding:10px 11px}
+.financetoolbar{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.financetoolbar .financeactions{display:contents}
+.financetoolbar .financeactions>.primary{grid-row:1;grid-column:1/4;min-height:44px;width:100%}
+.financetoolbar #financeMonth{grid-row:1;grid-column:4/7;justify-self:end;width:100%;max-width:170px;font-size:16px;padding:8px}
+.financetoolbar .financeactions>.quiet{grid-row:2;grid-column:span 2;font-size:12px;min-height:44px;padding:6px 3px}
+.summaryline strong{font-size:16px}
+.summaryline small{font-size:11px}
+}
+@media(max-width:350px){
+:root{--card-pad:13px}
+main,main:has(.todayblock){padding:17px 12px 16px}
+.top h1,h1{font-size:27px}
+nav button{font-size:11px}
+.todayblock .sectionhead>.addtoday{font-size:11px;padding:8px 9px}
+.monthlyreceived strong{font-size:22px}
+.clientworkspace .clientperiod{flex-wrap:wrap}
+.clientworkspace .clientperiod select{flex:1 1 100%}
+.clientworkspace .clientperiod .quiet{margin-left:auto}
+.clientmanagement .btn{width:100%}
+.summaryline strong{font-size:14px}
+.chiprow button{padding:7px 9px}
+}
 </style></head><body><aside><div class="brand"><div class="logo">elyce</div></div><nav id="nav"></nav></aside><main id="main"></main><dialog id="modal" aria-labelledby="mt"><div class="sectionhead"><h2 id="mt" tabindex="-1" autofocus></h2></div><form id="form"><div id="fields" class="formbody"></div><div id="modalNotice" class="formnotice" role="alert" hidden></div><div class="formactions"><button class="btn" type="button" onclick="cancelForm()">Отмена</button><button class="btn primary" type="submit">Сохранить</button></div></form></dialog><div class="toast" id="toast" role="status"></div><input type="file" id="importFile" accept="application/json,.json" hidden><script>
 'use strict';const KEY='elyce_studio_os_v1';const fresh=()=>({deals:[],tasks:[],money:[],ideas:[],plans:[],events:[],schema:5,revision:55,changeId:'',settings:{goal:150000,package:50000,videoGoal:15}});let db=fresh(),storageOK=true,loadBlocked=false,dirty=false,storageMessage="",loadedRaw=null;let page='home',query='',filter='all',clientView='',periodView='';const $=id=>document.getElementById(id);const modal=$('modal');const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const rub=n=>new Intl.NumberFormat('ru-RU',{minimumFractionDigits:0,maximumFractionDigits:2}).format(n||0)+' ₽';const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};const date=s=>s?new Date(s+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'}):'Без срока';const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);const stages=['Новый','Связались','Созвон','Предложение','Клиент','Отказ','Архив'];const stageKeys=['new','contact','call','proposal','won','lost','archived'];const names={home:'Обзор',deals:'Клиенты',tasks:'Задачи',money:'Финансы'};const paths={more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',home:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',deals:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/>',tasks:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/>',money:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-14 5h4"/>',ideas:'<path d="M9 18h6m-5 3h4M8 15a7 7 0 1 1 8 0l-1 1H9z"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/>'};function notify(t){if(modal.open){$('modalNotice').textContent=t;$('modalNotice').hidden=false;return}$('toast').textContent=t;$('toast').style.display='block';clearTimeout(notify.timer);notify.timer=setTimeout(()=>$('toast').style.display='none',2300)}function persist(next){if(loadBlocked)throw Error('Исходные данные защищены от перезаписи. Сначала восстановите копию.');let current=localStorage.getItem(KEY);if(current!==loadedRaw)throw Error('Данные изменились в другой вкладке. Экспортируйте изменения и обновите страницу.');let raw=JSON.stringify(next);localStorage.setItem(KEY,raw);if(localStorage.getItem(KEY)!==raw)throw Error('Не удалось подтвердить запись данных');loadedRaw=raw;storageOK=true;dirty=false;storageMessage='';return true}
 function save(){if(undoTaskState){$('toast').style.display='none';clearTimeout(notify.timer)}undoTaskState=null;db.changeId=uid();dirty=true;try{persist(db)}catch(e){storageOK=false;storageMessage=e.message||'Ошибка записи';notify('Не сохранено. Экспортируйте резервную копию.')}render();return storageOK}
@@ -302,7 +452,7 @@ function clientPage(){
   let d=db.deals.find(x=>x.id===clientView);if(!d)return deals();
   let p=selectedPlan(),pp=plansFor(d),extra=db.tasks.filter(x=>linked(x,d)&&(!x.period||x.period===periodView));
   let extraRows=extra.map(t=>taskLine({t,client:d,id:t.id,title:t.title,date:t.date,done:t.done})).join('');
-  let top=`<button class="quiet back" onclick="go('deals')">К списку клиентов</button><div class="top clienttitle"><h1>${esc(d.title)}</h1><button class="btn" onclick="edit('deals',clientView)">Изменить</button></div>`;
+  let top=`<button class="quiet back" onclick="go('deals')">Все клиенты</button><div class="top clienttitle"><h1>${esc(d.title)}</h1><button class="btn" onclick="edit('deals',clientView)">Изменить</button></div>`;
   let period=pp.length?`<div class="periodbar clientperiod"><select aria-label="Рабочий период" id="planMonth">${pp.map(a=>`<option value="${esc(a.period)}" ${a===p?'selected':''}>${esc(periodLabel(a))}${a.closed?' (закрыт)':''}</option>`).join('')}</select><button class="quiet" onclick="newPeriod()">Новый период</button></div>`:`<div class="periodbar"><button class="btn" onclick="newPeriod()">Создать период</button></div>`;
   let info=[d.niche,d.person,d.contact].filter(Boolean).map(v=>`<p>${esc(v)}</p>`).join('')+(p?.platforms?.length?`<p>${esc(p.platforms.join(', '))}</p>`:'')+(d.note?`<p class="notecontent">${esc(d.note)}</p>`:'');
   let management=`<div class="clientmanagement">${p?`<button class="btn" onclick="closePeriod()">${p.closed?'Возобновить период':'Завершить период'}</button>`:''}<button class="btn danger" onclick="deleteClient()">Удалить клиента</button></div>`;
@@ -319,7 +469,7 @@ function clientPage(){
   let payments=`<div class="clientpaymentstats"><div><small>Стоимость</small><strong>${rub(p.price)}</strong></div><div><small>Осталось получить</small><strong>${rub(balance(p))}</strong></div></div>${p.payDue?`<p class="muted small">Срок ${date(p.payDue)}</p>`:''}${p.platformReview?'<p class="clientnotice">Проверьте площадки периода.</p>':''}${operationButtons(true,true)}${db.money.filter(x=>linked(x,d)&&billing(x)===p.period).map(moneyRow).join('')}<button class="quiet" onclick="editPeriod()">Условия и даты</button>`;
   let notes=p.notes.map(n=>`<button class="record" data-note="${esc(n.id)}"><span class="recordtext"><strong>${esc(n.date||'')}</strong><small class="notecontent">${esc(n.text)}</small></span></button>`).join('');
   let links=p.links.map(n=>`<div class="moneyrow"><button class="record" data-link="${esc(n.id)}">${esc(n.title)}</button>${safeURL(n.url)?`<a href="${esc(safeURL(n.url))}" target="_blank" rel="noopener noreferrer">Открыть</a>`:''}</div>`).join('');
-  return `<div class="clientworkspace">${top+period+summary+stagesBlock+extraBlock+foldGroup('Контент',tiles)+foldGroup('Оплаты',payments)+foldGroup('Информация',info+`<button class="quiet" onclick="edit('deals',clientView)">Изменить</button>`)+foldGroup('Заметки',notes,`<button class="quiet" onclick="editNote()">Добавить</button>`)+foldGroup('Рабочие ссылки',links,`<button class="quiet" onclick="editLink()">Добавить</button>`)+(extra.length?'':`<button class="quiet clientextra" onclick="editTask(null,clientView,periodView,null,true)">Добавить дополнительную задачу</button>`)+management}</div>`
+  return `<div class="clientworkspace">${top+period+summary+stagesBlock+extraBlock+`<div class="clientsections">`+foldGroup('Контент',tiles)+foldGroup('Оплаты',payments)+foldGroup('Информация',info)+foldGroup('Заметки',notes,`<button class="quiet" onclick="editNote()">Добавить</button>`)+foldGroup('Рабочие ссылки',links,`<button class="quiet" onclick="editLink()">Добавить</button>`)+`</div>`+(extra.length?'':`<button class="quiet clientextra" onclick="editTask(null,clientView,periodView,null,true)">Добавить дополнительную задачу</button>`)+management}</div>`
 }
 function prepareClientDeletion(d){
   if(db.deals.filter(x=>x.title===d.title).length>1&&[...db.money,...db.tasks,...db.events].some(x=>!x.clientId&&x.client===d.title))throw Error('Есть старые записи без однозначной привязки к клиенту. Сначала уточните их клиента.');
